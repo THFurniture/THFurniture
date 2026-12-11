@@ -1,12 +1,14 @@
+import { siteOrigin } from "../site";
 import { Link } from "react-router";
-import type { Route } from "./+types/privacy";
 
-export function meta(): Route.MetaArgs {
+export function meta() {
   const title = "Privacy Policy | THU Furniture";
   const description = "Privacy policy for THU Furniture. Learn how we collect, use, and protect your personal information.";
-  const image = "https://www.thufurniture.ca/furniture/thomas_arm_chair/thomas-arm-chair.webp";
+  const image = new URL("/og/site-preview.jpg", siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/privacy", siteOrigin).href },
+    { property: "og:url", content: new URL("/privacy", siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },

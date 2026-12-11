@@ -1,3 +1,4 @@
+import { siteOrigin } from "../site";
 import type { ActionFunctionArgs } from "react-router";
 import { ContactForm } from "~/components/contact/contact-form";
 
@@ -5,10 +6,11 @@ export function meta() {
   const title = "Contact | THU Furniture";
   const description =
     "Get in touch with THU Furniture to inquire about our collection or schedule a consultation.";
-  const image =
-    "https://www.thufurniture.ca/furniture/thomas_arm_chair/thomas-arm-chair.webp";
+  const image = new URL("/og/site-preview.jpg", siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/contact", siteOrigin).href },
+    { property: "og:url", content: new URL("/contact", siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },

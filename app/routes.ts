@@ -1,12 +1,13 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
+import { publicPages } from "./site";
 
 export default [
-  index("routes/home.tsx"),
-  route("catalog", "routes/catalog.tsx"),
+  ...publicPages.map(({ path, file }) =>
+    path === "/" ? index(file) : route(path.slice(1), file),
+  ),
   route("product/:slug", "routes/product.$slug.tsx"),
-  route("custom-made", "routes/custom-made.tsx"),
   route("custom-made/:slug", "routes/custom-made.$slug.tsx"),
-  route("contact", "routes/contact.tsx"),
-  route("terms", "routes/terms.tsx"),
-  route("privacy", "routes/privacy.tsx"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("robots.txt", "routes/robots.ts"),
+  route("llms.txt", "routes/llms.ts"),
 ] satisfies RouteConfig;

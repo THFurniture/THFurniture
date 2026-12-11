@@ -1,3 +1,5 @@
+import { imageAttributes } from "../image-attributes";
+import { siteOrigin } from "../site";
 import { useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "~/layout/navbar";
@@ -12,9 +14,11 @@ import {
 export function meta() {
   const title = "Catalog | THU Furniture";
   const description = "Explore our comprehensive range of furniture, where each piece is chosen for its design integrity and material quality.";
-  const image = "https://www.thufurniture.ca/furniture/thomas_arm_chair/thomas-arm-chair.webp";
+  const image = new URL("/og/site-preview.jpg", siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/catalog", siteOrigin).href },
+    { property: "og:url", content: new URL("/catalog", siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
@@ -52,6 +56,7 @@ export default function Catalog() {
         <section className="relative h-[50vh] md:h-[60vh] flex items-center justify-center overflow-hidden bg-[#2E2C2A]">
           <div className="absolute inset-0 opacity-40">
             <img
+              {...imageAttributes("/furniture/th_signature_bed/th-signature-bed.webp")}
               src="/furniture/th_signature_bed/th-signature-bed.webp"
               alt="Background"
               className="w-full h-full object-cover"

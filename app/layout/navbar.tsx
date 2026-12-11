@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import { Link, useLocation } from "react-router";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -65,6 +66,7 @@ export function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center z-50">
             <img
+              {...imageAttributes("/logos/THU_logo_black.png", "200px")}
               src="/logos/THU_logo_black.png"
               alt="THU Furniture Logo"
               className="h-16 md:h-18 w-auto object-contain select-none transition-all hover:opacity-80"

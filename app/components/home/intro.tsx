@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { Button } from "~/ui/button";
@@ -18,6 +19,7 @@ export function Intro() {
               className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 z-10"
             >
               <img
+                {...imageAttributes("/other/intro-img.webp")}
                 src="/other/intro-img.webp"
                 alt="Quiet Luxury Furniture"
                 className="w-full h-full object-cover rounded-2xl shadow-2xl"

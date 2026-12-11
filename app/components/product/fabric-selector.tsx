@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Fabric, FabricCollection } from "~/data/fabric-data";
@@ -43,6 +44,7 @@ export function FabricSelector({ fabrics, selectedFabric, onSelect }: FabricSele
         >
           <div className="relative w-20 h-20 rounded-lg overflow-hidden border-2 border-[#2E2C2A] flex-shrink-0">
             <img
+              {...imageAttributes(selectedFabric.swatchImage)}
               src={selectedFabric.swatchImage}
               alt={selectedFabric.name}
               className="w-full h-full object-cover"
@@ -134,6 +136,7 @@ export function FabricSelector({ fabrics, selectedFabric, onSelect }: FabricSele
                                 }`}
                               >
                                 <img
+                                  {...imageAttributes(fabric.swatchImage)}
                                   src={fabric.swatchImage}
                                   alt={fabric.name}
                                   className="w-full h-full object-cover"

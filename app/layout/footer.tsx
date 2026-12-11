@@ -1,3 +1,4 @@
+import { imageAttributes } from "../image-attributes";
 import { Link } from "react-router";
 
 export function Footer() {
@@ -9,6 +10,8 @@ export function Footer() {
             {/* Brand Column */}
             <div>
               <img
+                {...imageAttributes("/logos/THU_logo_black.png", "200px")}
+                loading="lazy"
                 src="/logos/THU_logo_black.png"
                 alt="THU Furniture Logo"
                 className="mb-4 h-24 w-auto object-contain select-none"
@@ -115,6 +118,8 @@ export function Footer() {
         <div className="w-full py-12">
           <div className="flex flex-col items-center justify-center gap-12">
             <img
+              {...imageAttributes("/other/signature.webp")}
+              loading="lazy"
               src="/other/signature.webp"
               alt="Firma"
               className="h-32 md:h-72 w-auto object-contain select-none opacity-70"

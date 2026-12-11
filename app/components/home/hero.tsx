@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { Button } from "~/ui/button";
 
@@ -7,8 +8,10 @@ export function Hero() {
       {/* Background image */}
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="/other/home-hero.jpg"
+          {...imageAttributes("/other/home-hero.webp")}
+          src="/other/home-hero.webp"
           alt="Rome Ottoman"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
       </div>

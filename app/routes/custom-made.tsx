@@ -1,3 +1,5 @@
+import { imageAttributes } from "../image-attributes";
+import { siteOrigin } from "../site";
 import { useSearchParams } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "~/layout/navbar";
@@ -12,9 +14,11 @@ import {
 export function meta() {
   const title = "Custom Made | THU Furniture";
   const description = "Explore our custom-made furniture collection, where unique designs meet exceptional craftsmanship. Each piece is tailored to your vision.";
-  const image = "https://www.thufurniture.ca/furniture/thomas_arm_chair/thomas-arm-chair.webp";
+  const image = new URL("/og/site-preview.jpg", siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/custom-made", siteOrigin).href },
+    { property: "og:url", content: new URL("/custom-made", siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
@@ -52,6 +56,7 @@ export default function CustomMade() {
         <section className="relative h-[50vh] md:h-[60vh] flex items-center justify-center overflow-hidden bg-[#2D3142]">
           <div className="absolute inset-0 opacity-40">
             <img
+              {...imageAttributes("/custom/marseille_bed/marseille-bed.webp")}
               src="/custom/marseille_bed/marseille-bed.webp"
               alt="Background"
               className="w-full h-full object-cover"

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { useFetcher, useSearchParams } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "~/ui/button";
@@ -92,6 +93,7 @@ export function ContactForm() {
           {/* Image */}
           <div className="relative w-full flex-1 flex items-center justify-center">
             <img
+              {...imageAttributes("/other/contact-img.webp")}
               src="/other/contact-img.webp"
               alt="Contact"
               className="w-full h-full object-cover rounded-lg"
@@ -431,6 +433,7 @@ export function ContactForm() {
             <div className="md:col-span-2 group">
               <div className="w-full aspect-[3/2] rounded-lg overflow-hidden shadow-md group-hover:shadow-xl transition-all duration-300 border border-[#E0DDD6]">
                 <img
+                  {...imageAttributes("/other/location-img.webp")}
                   src="/other/location-img.webp"
                   alt="THU Furniture Showroom"
                   className="w-full h-full object-cover"

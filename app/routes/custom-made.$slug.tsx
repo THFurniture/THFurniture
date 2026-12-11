@@ -1,5 +1,8 @@
+import { socialPreview } from "../social-preview";
+import { imageAttributes } from "../image-attributes";
+import { siteOrigin } from "../site";
 import { useState, useEffect, useCallback } from "react";
-import { Link, useParams } from "react-router";
+import { data, Link, useParams } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navbar } from "~/layout/navbar";
 import { getCustomProductBySlug, getCustomProductsByCategory } from "~/data/custom-made-data";
@@ -8,17 +11,23 @@ import { Button } from "~/ui/button";
 import { Breadcrumb } from "~/components/shared/breadcrumb";
 import type { Route } from "./+types/custom-made.$slug";
 
+export function loader({ params }: Route.LoaderArgs) {
+  return data(null, { status: getCustomProductBySlug(params.slug) ? 200 : 404 });
+}
+
 export function meta({ params }: Route.MetaArgs) {
   const product = getCustomProductBySlug(params.slug || "");
   if (!product) {
-    return [{ title: "Product Not Found | THU Furniture" }];
+    return [{ title: "Product Not Found | THU Furniture" }, { name: "robots", content: "noindex" }];
   }
 
   const title = `${product.name} | THU Furniture Custom Made`;
   const description = product.description.slice(0, 160);
-  const image = `https://www.thufurniture.ca${product.images[0]}`;
+  const image = new URL(socialPreview(product.images[0]), siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/custom-made/" + product.slug, siteOrigin).href },
+    { property: "og:url", content: new URL("/custom-made/" + product.slug, siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },
@@ -29,6 +38,17 @@ export function meta({ params }: Route.MetaArgs) {
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": new URL("/custom-made/" + product.slug + "#product", siteOrigin).href,
+        name: product.name,
+        description: product.description,
+        image: product.images.map((path) => new URL(path, siteOrigin).href),
+        category: product.category,
+      },
+    },
   ];
 }
 
@@ -148,6 +168,7 @@ export default function CustomProductPage() {
                 className="relative aspect-square rounded-lg overflow-hidden bg-[#E5E3DE] w-full cursor-zoom-in group"
               >
                 <motion.img
+                  {...imageAttributes(mainImage, "(max-width: 767px) 100vw, 55vw")}
                   key={mainImage}
                   src={mainImage}
                   alt={product.name}
@@ -175,6 +196,8 @@ export default function CustomProductPage() {
                       className="relative aspect-square rounded-lg overflow-hidden bg-[#E5E3DE] cursor-zoom-in group"
                     >
                       <img
+                        {...imageAttributes(image, "auto, (max-width: 767px) 50vw, 28vw")}
+                        loading="lazy"
                         src={image}
                         alt={`${product.name} - View ${index + 2}`}
                         className="w-full h-full object-cover"
@@ -293,6 +316,7 @@ export default function CustomProductPage() {
 
             {/* Image */}
             <motion.img
+              {...imageAttributes(lightboxImage)}
               key={lightboxImage}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

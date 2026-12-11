@@ -1,12 +1,14 @@
+import { siteOrigin } from "../site";
 import { Link } from "react-router";
-import type { Route } from "./+types/terms";
 
-export function meta(): Route.MetaArgs {
+export function meta() {
   const title = "Terms and Conditions | THU Furniture";
   const description = "Terms and conditions for THU Furniture. Please read our terms of service before using our website.";
-  const image = "https://www.thufurniture.ca/furniture/thomas_arm_chair/thomas-arm-chair.webp";
+  const image = new URL("/og/site-preview.jpg", siteOrigin).href;
 
   return [
+    { tagName: "link" as const, rel: "canonical", href: new URL("/terms", siteOrigin).href },
+    { property: "og:url", content: new URL("/terms", siteOrigin).href },
     { title },
     { name: "description", content: description },
     { property: "og:title", content: title },

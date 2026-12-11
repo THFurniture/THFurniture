@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
@@ -156,6 +157,8 @@ function CategoryCard({ category, className }: { category: { id: string, name: s
 
         {/* Category image */}
         <motion.img
+          {...imageAttributes(categoryImages[category.id], "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
+          loading="lazy"
           src={categoryImages[category.id]}
           alt={category.name}
           className="absolute inset-0 w-full h-full object-cover z-10"

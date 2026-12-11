@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import type { CustomProduct } from "~/data/custom-made-data";
@@ -15,6 +16,7 @@ export function CustomProductCard({ product }: CustomProductCardProps) {
       {/* Image Container */}
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#EBE9E4]">
         <motion.img
+          {...imageAttributes(imageSrc, "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
           src={imageSrc}
           alt={product.name}
           className="w-full h-full object-cover z-10"
